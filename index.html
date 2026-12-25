@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quadro de tarefas</title>
+  <meta name="description" content="Quadro kanban simples no navegador: arraste as tarefas entre as colunas, tudo salvo no seu aparelho.">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <div>
+      <h1>Quadro de tarefas</h1>
+      <p class="subtitulo">Arraste os cartões entre as colunas ou use as setas de cada cartão. Tudo fica salvo neste navegador.</p>
+    </div>
+    <div class="acoes-topo">
+      <button type="button" id="botao-nova" class="botao-principal">Nova tarefa</button>
+      <button type="button" id="botao-exportar">Exportar JSON</button>
+      <button type="button" id="botao-importar">Importar JSON</button>
+      <input type="file" id="arquivo-importacao" accept="application/json,.json" hidden>
+    </div>
+  </header>
+
+  <section class="filtros" aria-label="Busca e filtro">
+    <div class="campo-busca">
+      <label for="busca">Buscar</label>
+      <input type="search" id="busca" placeholder="Título ou descrição" autocomplete="off">
+    </div>
+    <div class="campo-prioridade">
+      <label for="filtro-prioridade">Prioridade</label>
+      <select id="filtro-prioridade">
+        <option value="">Todas</option>
+        <option value="baixa">Baixa</option>
+        <option value="media">Média</option>
+        <option value="alta">Alta</option>
+      </select>
+    </div>
+    <p id="resumo-filtro" class="resumo-filtro" hidden></p>
+  </section>
+
+  <p id="aviso" class="aviso" role="status" aria-live="polite"></p>
+
+  <main class="quadro" id="quadro">
+    <section class="coluna" data-coluna="a-fazer" aria-labelledby="titulo-a-fazer">
+      <div class="cabecalho-coluna">
+        <h2 id="titulo-a-fazer">A fazer</h2>
+        <span class="contador" data-contador aria-label="0 tarefas">0</span>
+      </div>
+      <ul class="lista" data-lista></ul>
+      <p class="vazio" data-vazio hidden></p>
+      <button type="button" class="botao-adicionar" data-adicionar="a-fazer">Adicionar tarefa</button>
+    </section>
+
+    <section class="coluna" data-coluna="fazendo" aria-labelledby="titulo-fazendo">
+      <div class="cabecalho-coluna">
+        <h2 id="titulo-fazendo">Fazendo</h2>
+        <span class="contador" data-contador aria-label="0 tarefas">0</span>
+      </div>
+      <ul class="lista" data-lista></ul>
+      <p class="vazio" data-vazio hidden></p>
+      <button type="button" class="botao-adicionar" data-adicionar="fazendo">Adicionar tarefa</button>
+    </section>
+
+    <section class="coluna" data-coluna="concluido" aria-labelledby="titulo-concluido">
+      <div class="cabecalho-coluna">
+        <h2 id="titulo-concluido">Concluído</h2>
+        <span class="contador" data-contador aria-label="0 tarefas">0</span>
+      </div>
+      <ul class="lista" data-lista></ul>
+      <p class="vazio" data-vazio hidden></p>
+      <button type="button" class="botao-adicionar" data-adicionar="concluido">Adicionar tarefa</button>
+    </section>
+  </main>
+
+  <dialog id="dialogo-tarefa" aria-labelledby="titulo-dialogo">
+    <form id="formulario-tarefa" novalidate>
+      <h2 id="titulo-dialogo">Nova tarefa</h2>
+
+      <label for="campo-titulo">Título *</label>
+      <input type="text" id="campo-titulo" maxlength="120" required autocomplete="off">
+
+      <label for="campo-descricao">Descrição</label>
+      <textarea id="campo-descricao" rows="3" maxlength="1000"></textarea>
+
+      <div class="linha-formulario">
+        <div>
+          <label for="campo-prioridade">Prioridade</label>
+          <select id="campo-prioridade">
+            <option value="baixa">Baixa</option>
+            <option value="media" selected>Média</option>
+            <option value="alta">Alta</option>
+          </select>
+        </div>
+        <div>
+          <label for="campo-prazo">Prazo</label>
+          <input type="date" id="campo-prazo">
+        </div>
+        <div>
+          <label for="campo-coluna">Coluna</label>
+          <select id="campo-coluna">
+            <option value="a-fazer">A fazer</option>
+            <option value="fazendo">Fazendo</option>
+            <option value="concluido">Concluído</option>
+          </select>
+        </div>
+      </div>
+
+      <p id="erro-formulario" class="erro" role="alert" hidden></p>
+
+      <div class="acoes-formulario">
+        <button type="button" id="botao-cancelar">Cancelar</button>
+        <button type="submit" class="botao-principal" id="botao-salvar">Salvar tarefa</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,424 @@
+:root {
+  --fundo: #f4f5f7;
+  --superficie: #ffffff;
+  --coluna: #ebecf0;
+  --texto: #172b4d;
+  --texto-suave: #44546f;
+  --borda: #c9ced6;
+  --principal: #0c66e4;
+  --principal-escuro: #0055cc;
+  --perigo: #ae2e24;
+  --baixa-fundo: #dcfff1;
+  --baixa-texto: #164b35;
+  --media-fundo: #fff7d6;
+  --media-texto: #7f5f01;
+  --alta-fundo: #ffeceb;
+  --alta-texto: #ae2e24;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 1.25rem;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.45;
+}
+
+:focus-visible {
+  outline: 3px solid var(--principal);
+  outline-offset: 2px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  background: var(--superficie);
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--texto-suave);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.botao-principal {
+  background: var(--principal);
+  border-color: var(--principal);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.botao-principal:hover:not(:disabled) {
+  background: var(--principal-escuro);
+  border-color: var(--principal-escuro);
+}
+
+/* Topo */
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 1200px;
+  margin: 0 auto 1rem;
+}
+
+.topo h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.subtitulo {
+  margin: 0.25rem 0 0;
+  color: var(--texto-suave);
+  max-width: 34rem;
+}
+
+.acoes-topo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Filtros */
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.filtros label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.filtros input,
+.filtros select {
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  background: var(--superficie);
+}
+
+.campo-busca input {
+  width: min(20rem, 80vw);
+}
+
+.resumo-filtro {
+  margin: 0 0 0.45rem;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.aviso {
+  max-width: 1200px;
+  min-height: 1.4rem;
+  margin: 0.5rem auto 0;
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+}
+
+.aviso.erro-aviso {
+  color: var(--perigo);
+  font-weight: 600;
+}
+
+/* Quadro */
+
+.quadro {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  align-items: start;
+  max-width: 1200px;
+  margin: 0.5rem auto 0;
+}
+
+.coluna {
+  background: var(--coluna);
+  border-radius: 10px;
+  padding: 0.75rem;
+}
+
+.cabecalho-coluna {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.1rem 0.25rem 0.6rem;
+}
+
+.cabecalho-coluna h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.contador {
+  background: var(--borda);
+  color: var(--texto);
+  border-radius: 999px;
+  padding: 0.05rem 0.55rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0.25rem;
+  min-height: 3.5rem;
+  border-radius: 8px;
+}
+
+.lista.soltar-aqui {
+  outline: 2px dashed var(--principal);
+  outline-offset: -2px;
+  background: rgba(12, 102, 228, 0.08);
+}
+
+.vazio {
+  margin: 0;
+  padding: 0.75rem 0.5rem;
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+  text-align: center;
+}
+
+.botao-adicionar {
+  width: 100%;
+  margin-top: 0.5rem;
+  background: transparent;
+  border-style: dashed;
+  color: var(--texto-suave);
+  font-weight: 600;
+}
+
+.botao-adicionar:hover {
+  color: var(--texto);
+  background: var(--superficie);
+}
+
+/* Cartão */
+
+.cartao {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  padding: 0.65rem 0.75rem;
+  margin-bottom: 0.6rem;
+  box-shadow: 0 1px 2px rgba(9, 30, 66, 0.12);
+  cursor: grab;
+}
+
+.cartao:active {
+  cursor: grabbing;
+}
+
+.cartao.arrastando {
+  opacity: 0.45;
+}
+
+.cartao.inserir-antes {
+  box-shadow: 0 -3px 0 0 var(--principal);
+}
+
+.cartao.inserir-depois {
+  box-shadow: 0 3px 0 0 var(--principal);
+}
+
+.cartao h3 {
+  margin: 0;
+  font-size: 0.98rem;
+  overflow-wrap: anywhere;
+}
+
+.cartao .descricao {
+  margin: 0.35rem 0 0;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.55rem;
+}
+
+.etiqueta {
+  border-radius: 4px;
+  padding: 0.08rem 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.etiqueta-baixa {
+  background: var(--baixa-fundo);
+  color: var(--baixa-texto);
+}
+
+.etiqueta-media {
+  background: var(--media-fundo);
+  color: var(--media-texto);
+}
+
+.etiqueta-alta {
+  background: var(--alta-fundo);
+  color: var(--alta-texto);
+}
+
+.prazo {
+  font-size: 0.82rem;
+  color: var(--texto-suave);
+  align-self: center;
+}
+
+.prazo-vencido {
+  color: var(--perigo);
+  font-weight: 700;
+}
+
+.acoes-cartao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.6rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--coluna);
+}
+
+.acoes-cartao button {
+  padding: 0.25rem 0.55rem;
+  font-size: 0.85rem;
+}
+
+.acoes-cartao .setas {
+  display: flex;
+  gap: 0.25rem;
+  margin-left: auto;
+}
+
+.acoes-cartao .setas button {
+  min-width: 2rem;
+  font-weight: 700;
+}
+
+.botao-excluir {
+  color: var(--perigo);
+}
+
+/* Diálogo do formulário */
+
+dialog {
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 1.25rem;
+  width: min(30rem, calc(100vw - 2rem));
+  color: var(--texto);
+}
+
+dialog::backdrop {
+  background: rgba(9, 30, 66, 0.45);
+}
+
+dialog h2 {
+  margin: 0 0 1rem;
+  font-size: 1.2rem;
+}
+
+dialog label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin: 0.8rem 0 0.3rem;
+}
+
+dialog input[type="text"],
+dialog textarea,
+dialog select,
+dialog input[type="date"] {
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  background: var(--superficie);
+}
+
+dialog textarea {
+  resize: vertical;
+}
+
+.linha-formulario {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.erro {
+  color: var(--perigo);
+  font-weight: 600;
+  margin: 0.9rem 0 0;
+}
+
+.acoes-formulario {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+/* Celular: as colunas empilham, nada quebra nem some */
+
+@media (max-width: 820px) {
+  body {
+    padding: 0.9rem;
+  }
+
+  .quadro {
+    grid-template-columns: 1fr;
+  }
+
+  .linha-formulario {
+    grid-template-columns: 1fr;
+  }
+
+  .acoes-cartao .setas button {
+    min-width: 2.4rem;
+    padding: 0.4rem 0.55rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
