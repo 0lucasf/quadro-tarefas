@@ -1,8 +1,16 @@
 # Quadro de tarefas
 
+[![CI](https://github.com/0lucasf/quadro-tarefas/actions/workflows/ci.yml/badge.svg)](https://github.com/0lucasf/quadro-tarefas/actions/workflows/ci.yml)
+
+**Demo online:** https://0lucasf.github.io/quadro-tarefas/
+
 Quadro kanban que roda só no navegador: três colunas (A fazer, Fazendo,
 Concluído), arrastar e soltar para mover as tarefas, e tudo salvo no
 próprio aparelho. Sem conta, sem servidor, sem instalar nada.
+
+![Quadro com as três colunas e as tarefas de exemplo](docs/screenshot.png)
+
+*Captura real da página na primeira visita, com as tarefas de exemplo.*
 
 ## O problema
 
@@ -59,6 +67,34 @@ node --test "testes/*.test.js"
 npm test
 ```
 
+São 32 testes, também rodados no CI do GitHub Actions a cada push.
+
+## Arquitetura e modelagem dos dados
+
+- `js/quadro.js` — regra do quadro sem depender da página: criar, editar,
+  mover, reordenar, filtrar, validar importação e serializar.
+- `js/app.js` — desenho da página, arrastar e soltar, setas dos cartões e
+  salvar/carregar no `localStorage`.
+- Uma tarefa tem título (até 120 caracteres), descrição (até 1000),
+  prioridade (`baixa`, `media` ou `alta`), prazo opcional e coluna
+  (`a-fazer`, `fazendo` ou `concluido`); a ordem dentro da coluna é a
+  ordem da lista. O quadro inteiro (até 1000 tarefas) fica numa chave só,
+  `quadro-tarefas:v1`, e o JSON exportado é esse mesmo formato.
+
+Não há backend, conta nem variável de ambiente — é HTML/CSS/JS estático,
+publicado no GitHub Pages e funcionando offline depois de carregado.
+
+## Roteiro manual de conferência
+
+1. Abra a demo (link no topo): aparecem as tarefas de exemplo nas três
+   colunas, como na captura acima.
+2. Arraste um cartão para outra coluna e recarregue a página: ele continua
+   lá (localStorage).
+3. Mova um cartão só com as setas dele e busque por um termo sem acento.
+4. Exporte o JSON, apague uma tarefa e importe o arquivo de volta: o
+   quadro volta ao estado exportado. Importar um arquivo inválido é
+   recusado sem mexer no quadro atual.
+
 ## Decisões
 
 - **Sem backend**: o quadro é de uma pessoa só, num aparelho só. Isso mantém
@@ -98,3 +134,10 @@ js/quadro.js        regra do quadro, sem depender da página
 js/app.js           desenho da página, arrastar, salvar no localStorage
 testes/             testes da regra com node --test
 ```
+
+## Licença e autoria
+
+Projeto de portfólio de Lucas França. Este repositório ainda não tem um
+arquivo de licença definido; sem licença, o padrão do GitHub é que todos
+os direitos ficam reservados ao autor — ou seja, dá para ler e estudar o
+código, mas não reutilizar em outro projeto sem permissão.
