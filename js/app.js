@@ -77,10 +77,29 @@ function salvarEstado(estadoParaSalvar) {
 
 function aplicar(novoEstado, mensagem) {
   estado = novoEstado;
-  salvarEstado(estado);
+  const salvou = salvarEstado(estado);
   desenhar();
-  if (mensagem) avisar(mensagem);
+  if (mensagem && salvou) {
+    avisar(mensagem);
+  } else if (mensagem && !salvou) {
+    // Não apagar o aviso de erro com a mensagem de sucesso: a pessoa
+    // precisa saber que a mudança não ficou salva neste navegador.
+    avisar(
+      `${mensagem} Mas não consegui salvar neste navegador (armazenamento bloqueado ou cheio): as mudanças valem só até fechar a página.`,
+      true,
+    );
+  }
 }
+
+// Outra aba do mesmo navegador mexeu no quadro: recarrega daqui em vez
+// de continuar com a cópia velha e sobrescrever a mudança dela na
+// próxima ação desta aba.
+window.addEventListener('storage', (evento) => {
+  if (evento.key !== CHAVE) return;
+  estado = desserializar(evento.newValue ?? '');
+  desenhar();
+  avisar('Quadro atualizado em outra aba.');
+});
 
 function avisar(mensagem, ehErro = false) {
   elementoAviso.textContent = mensagem;
